@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobe | Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#eef3f0; --ink:#12332e; --card:#fff; --accent:#f2b134; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f221f; --ink:#e4efe9; --card:#17302b; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:1.1rem/1.6 "Source Sans 3",sans-serif; }
+  main { max-width:760px; margin:auto; padding:2rem 1.25rem; }
+  h1,h2,h3 { font-family:"Bricolage Grotesque",sans-serif; line-height:1.1; }
+  h1 { font-size:clamp(2.5rem,8vw,4.5rem); margin:3rem 0 1rem; }
+  h2 { font-size:1.8rem; margin:4rem 0 1rem; }
+  a { color:inherit; text-underline-offset:4px; }
+  nav { display:flex; gap:1.25rem; justify-content:flex-end; }
+  .btn { display:inline-block; margin-top:1.5rem; padding:.7rem 1.4rem; background:var(--accent); color:#12332e; font-weight:600; text-decoration:none; }
+  .project { background:var(--card); padding:1.5rem; margin-bottom:1rem; border-left:6px solid var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+  <h1>Kobe builds systems people can actually use.</h1>
+  <p>I’m a 3rd-year Computer Science student affiliated with Bulacan State University, working with Python, PHP, and databases.</p>
+  <a class="btn" href="#projects">See my projects</a>
+
+  <h2 id="projects">Projects</h2>
+  <article class="project">
+    <h3>Restaurant POS platform</h3>
+    <p>A full-stack point-of-sale system for restaurants. [Add your role, main features, and tech used.]</p>
+    <a href="[GitHub link]">View code</a>
+  </article>
+  <article class="project">
+    <h3>Student management system</h3>
+    <p>A full-stack app for managing student information. [Add the problem it solves and tech used.]</p>
+    <a href="[GitHub link]">View code</a>
+  </article>
+
+  <h2 id="skills">Skills</h2>
+  <p>Python, PHP, database design, software engineering, data analytics, business analytics</p>
+
+  <h2 id="contact">Contact</h2>
+  <p><a href="mailto:[your email]">Email me</a> or find me on <a href="[GitHub profile]">GitHub</a> and <a href="[LinkedIn profile]">LinkedIn</a>.</p>
+</main>
+</body>
+</html>
