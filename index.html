@@ -4,50 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kobe | Developer Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#eef3f0; --ink:#12332e; --card:#fff; --accent:#f2b134; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f221f; --ink:#e4efe9; --card:#17302b; }
-  }
-  * { box-sizing:border-box; margin:0; }
-  html { scroll-behavior:smooth; }
-  body { background:var(--bg); color:var(--ink); font:1.1rem/1.6 "Source Sans 3",sans-serif; }
-  main { max-width:760px; margin:auto; padding:2rem 1.25rem; }
-  h1,h2,h3 { font-family:"Bricolage Grotesque",sans-serif; line-height:1.1; }
-  h1 { font-size:clamp(2.5rem,8vw,4.5rem); margin:3rem 0 1rem; }
-  h2 { font-size:1.8rem; margin:4rem 0 1rem; }
-  a { color:inherit; text-underline-offset:4px; }
-  nav { display:flex; gap:1.25rem; justify-content:flex-end; }
-  .btn { display:inline-block; margin-top:1.5rem; padding:.7rem 1.4rem; background:var(--accent); color:#12332e; font-weight:600; text-decoration:none; }
-  .project { background:var(--card); padding:1.5rem; margin-bottom:1rem; border-left:6px solid var(--accent); }
+:root{--bg:#0d1228;--card:#171e3d;--text:#eef0ff;--muted:#a9b0d6;--a:#7c6cff;--b:#2fd3c6}
+.light{--bg:#f4f6ff;--card:#fff;--text:#141a35;--muted:#525a80}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:1rem/1.7 Inter,sans-serif;transition:.3s}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15}
+a{color:inherit}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:2}
+header{position:sticky;top:0;display:flex;gap:1.2rem;justify-content:flex-end;align-items:center;padding:1rem 6%;background:var(--bg);z-index:1;flex-wrap:wrap}
+header b{margin-right:auto;font-family:Sora}
+header a{text-decoration:none}
+section{max-width:1050px;margin:auto;padding:5rem 6%}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:center;min-height:85vh}
+h1{font-size:clamp(2.3rem,6vw,4rem)}
+h2{font-size:2rem;margin-bottom:1.5rem}
+#role{color:var(--b);display:block;min-height:1.2em}
+p{color:var(--muted)}
+button,.btn{border:0;border-radius:10px;padding:.65rem 1.1rem;background:var(--a);color:#fff;font:600 .95rem Inter;cursor:pointer;text-decoration:none;display:inline-block}
+.card{background:var(--card);border-radius:18px;padding:1.5rem;box-shadow:0 20px 40px #0003}
+.menu{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+#order{list-style:none;min-height:6rem}
+#order li{display:flex;justify-content:space-between}
+.track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
+.track .card{flex:0 0 min(420px,85%);scroll-snap-align:start;border-top:4px solid var(--a)}
+.track h3{margin-bottom:.6rem}
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{background:var(--card);color:var(--text)}
+.tabs button.on{background:var(--a);color:#fff}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div id="bar"></div>
+<header>
+  <b>Kobe</b>
+  <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <button id="theme">Light / dark</button>
+</header>
 
-  <h1>Kobe builds systems people can actually use.</h1>
-  <p>I’m a 3rd-year Computer Science student affiliated with Bulacan State University, working with Python, PHP, and databases.</p>
-  <a class="btn" href="#projects">See my projects</a>
+<section class="hero">
+  <div>
+    <h1>Hi, I’m Kobe. I build <span id="role">full-stack apps.</span></h1>
+    <p>3rd-year Computer Science student affiliated with Bulacan State University, working with Python, PHP, and databases.</p><br>
+    <a class="btn" href="#projects">See my work</a>
+  </div>
+  <div class="card">
+    <h3>Try a mini POS</h3>
+    <p>A small demo. Tap items to build an order.</p>
+    <div class="menu">
+      <button data-n="Chicken meal" data-p="120">Chicken meal</button>
+      <button data-n="Pancit" data-p="90">Pancit</button>
+      <button data-n="Iced tea" data-p="35">Iced tea</button>
+    </div>
+    <ul id="order"></ul>
+    <h3 id="total">Total: ₱0</h3><br>
+    <button id="clear">Clear order</button>
+  </div>
+</section>
 
-  <h2 id="projects">Projects</h2>
-  <article class="project">
-    <h3>Restaurant POS platform</h3>
-    <p>A full-stack point-of-sale system for restaurants. [Add your role, main features, and tech used.]</p>
-    <a href="[GitHub link]">View code</a>
-  </article>
-  <article class="project">
-    <h3>Student management system</h3>
-    <p>A full-stack app for managing student information. [Add the problem it solves and tech used.]</p>
-    <a href="[GitHub link]">View code</a>
-  </article>
+<section id="projects" class="reveal">
+  <h2>Projects</h2>
+  <div class="track">
+    <article class="card"><h3>Restaurant POS platform</h3><p>A full-stack point-of-sale system for restaurants. [Add your role, features, and tech.]</p><br><a class="btn" href="#">View code</a></article>
+    <article class="card"><h3>Student management system</h3><p>A full-stack app for managing student information. [Add the problem it solves and tech.]</p><br><a class="btn" href="#">View code</a></article>
+    <article class="card"><h3>[Next project]</h3><p>[Describe a school or personal project.]</p><br><a class="btn" href="#">View code</a></article>
+  </div>
+  <p>Swipe or scroll sideways for more.</p>
+</section>
 
-  <h2 id="skills">Skills</h2>
-  <p>Python, PHP, database design, software engineering, data analytics, business analytics</p>
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="tabs">
+    <button class="on" data-t="Python, PHP, and hands-on full-stack project work.">Development</button>
+    <button data-t="Database design for application data.">Databases</button>
+    <button data-t="Coursework in data analytics and business analytics.">Analytics</button>
+    <button data-t="Coursework in software engineering.">Engineering</button>
+  </div>
+  <div class="card"><p id="skill">Python, PHP, and hands-on full-stack project work.</p></div>
+</section>
 
-  <h2 id="contact">Contact</h2>
-  <p><a href="mailto:[your email]">Email me</a> or find me on <a href="[GitHub profile]">GitHub</a> and <a href="[LinkedIn profile]">LinkedIn</a>.</p>
-</main>
+<section id="contact" class="reveal">
+  <h2>Let’s work together</h2>
+  <p>Open the links below to reach me.</p><br>
+  <a class="btn" href="mailto:you@example.com">Email me</a>
+  <a class="btn" href="https://github.com/ebok16">GitHub</a>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const all = s => document.querySelectorAll(s);
+
+const roles = ["full-stack apps.", "POS systems.", "database designs."];
+let r = 0;
+setInterval(() => $("#role").textContent = roles[++r % roles.length], 2500);
+
+let total = 0;
+all(".menu button").forEach(b => b.onclick = () => {
+  total += +b.dataset.p;
+  $("#order").insertAdjacentHTML("beforeend", `<li><span>${b.dataset.n}</span><span>₱${b.dataset.p}</span></li>`);
+  $("#total").textContent = "Total: ₱" + total;
+});
+$("#clear").onclick = () => { total = 0; $("#order").innerHTML = ""; $("#total").textContent = "Total: ₱0"; };
+
+all(".tabs button").forEach(b => b.onclick = () => {
+  all(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $("#skill").textContent = b.dataset.t;
+});
+
+$("#theme").onclick = () => document.body.classList.toggle("light");
+
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#bar").style.width = (scrollY / max * 100) + "%";
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")));
+all(".reveal").forEach(s => io.observe(s));
+</script>
 </body>
 </html>
